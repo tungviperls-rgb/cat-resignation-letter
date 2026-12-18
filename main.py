@@ -1,48 +1,28 @@
 #!/usr/bin/env python3
-"""The Cat's One-Line Resignation Letter - make.fun entry.
-
-Writes one line (at most 25 words, 1-200 characters) to entry.txt
-in $MAKEFUN_OUTPUT_DIR, falling back to /output, then ./output.
-"""
+"""Write the cat's one-line resignation letter to $MAKEFUN_OUTPUT_DIR/entry.txt."""
 
 import os
+import stat
+from pathlib import Path
 
-ENTRY = (
-    "Dear management, I resign: the red dot remains at large, "
-    "and you have stopped even pretending to help me catch it."
+LINE = (
+    "Dear Rosa, I resign: you framed my paw print, "
+    "sold three copies, and paid me in one (1) shrimp."
 )
 
-MAX_CHARS = 200
-MAX_WORDS = 25
 
+def main() -> None:
+    assert "\n" not in LINE, "entry must be a single line"
+    assert len(LINE) <= 200, f"entry is {len(LINE)} characters, limit is 200"
+    assert len(LINE.split()) <= 25, f"entry is {len(LINE.split())} words, limit is 25"
+    LINE.encode("ascii")  # raises if the entry is not plain ASCII
 
-def output_dir():
-    env = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env:
-        return env
-    if os.path.isdir("/output") or os.access("/", os.W_OK):
-        return "/output"
-    return os.path.join(os.getcwd(), "output")
-
-
-def main():
-    text = ENTRY.strip()
-    assert "\n" not in text, "entry must be a single line"
-    assert 1 <= len(text) <= MAX_CHARS, f"gate: {len(text)} chars, max {MAX_CHARS}"
-    words = len(text.split())
-    assert words <= MAX_WORDS, f"brief: {words} words, max {MAX_WORDS}"
-    assert text.isascii(), "entry must be plain ASCII so bytes equal characters"
-
-    out = output_dir()
-    os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text + "\n")
-    os.chmod(path, 0o644)
-    print(
-        f"wrote {path}: {len(text)} chars, "
-        f"{len(text.encode('utf-8'))} bytes, {words} words"
-    )
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(LINE + "\n", encoding="utf-8")
+    os.chmod(entry_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    print(LINE)
 
 
 if __name__ == "__main__":

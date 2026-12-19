@@ -4,12 +4,6 @@
 
 # The Cat's One-Line Resignation Letter
 
-A house cat formally resigns its job of living with its human, in one line of at most 25 words. `main.py` writes the winning line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (falling back to `/output`) and prints it.
+A house cat formally resigns from living with its owner, in a single line of at most 25 words and 200 characters. Twenty genuinely different variants competed internally (see `variants.md`); the winner is written by `main.py` to `$MAKEFUN_OUTPUT_DIR/entry.txt`.
 
-## Run
-
-```sh
-MAKEFUN_OUTPUT_DIR=/output python3 main.py
-```
-
-Bounty: https://make.fun/bounty/u-namduong-dev1809-the-cat-s-one-line-resignation-314d3b28?utm_source=github&utm_medium=readme&utm_campaign=u-namduong-dev1809-the-cat-s-one-line-resignation-314d3b28
+Contest: https://make.fun/bounty/u-namduong-dev1809-the-cat-s-one-line-resignation-314d3b28
